@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow – Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>✅ TaskFlow</h1>
+    <p>Your personal task manager</p>
+  </header>
+
+  <main>
+    <!-- Add Task Form -->
+    <section class="form-section">
+      <h2>Add New Task</h2>
+      <form id="task-form">
+        <input type="text" id="task-title" placeholder="Task title (required)" required />
+        <textarea id="task-notes" placeholder="Notes (optional)"></textarea>
+        <select id="task-priority">
+          <option value="low">Low Priority</option>
+          <option value="medium" selected>Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+        <input type="date" id="task-due" />
+        <button type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <!-- Task List -->
+    <section class="tasks-section">
+      <h2>My Tasks <span id="task-count"></span></h2>
+      <div id="task-list"></div>
+    </section>
+  </main>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Edit Task</h2>
+      <input type="text" id="edit-title" placeholder="Task title" required />
+      <textarea id="edit-notes" placeholder="Notes (optional)"></textarea>
+      <select id="edit-priority">
+        <option value="low">Low Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+      <input type="date" id="edit-due" />
+      <div class="modal-actions">
+        <button id="save-edit">Save Changes</button>
+        <button id="cancel-edit" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Delete Task?</h2>
+      <p>Are you sure you want to delete this task? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="confirm-delete" class="danger">Delete</button>
+        <button id="cancel-delete" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
